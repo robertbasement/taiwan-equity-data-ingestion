@@ -4,6 +4,16 @@ A sanitized public representation of the ingestion layer in a larger Taiwan Equi
 
 This repository demonstrates ingestion architecture, event coordination, raw-data contracts, and retry/idempotency decisions through documentation and a synthetic local example. The production ingestion implementation remains private; downstream analytics and research components will be linked here as their public repositories are finalized.
 
+## Featured case study · TWSE monthly revenue and market capitalization
+
+How does a portfolio of high revenue-growth stocks perform when each market-cap quintile receives equal capital? This case rebuilds historical TWSE membership, dates signals before execution, and follows 154 monthly holding periods from January 2014 to November 2026.
+
+![Simulated wealth and drawdown for the strategy and 0050](examples/revenue-size/performance.png)
+
+With NT$1 million of initial capital, the strategy generated NT$4.31 million in gross simulated profit under a full-loss assumption for missing exits. Annualized return was 13.88% and monthly maximum drawdown was 22.66%. The 0050 benchmark returned 19.26% annualized with a 31.74% drawdown. Valuing the 107 missing exits at a flat return brings strategy CAGR to 19.48%, reversing the ranking.
+
+[Read the case study](examples/revenue-size/README.md) · [Inspect monthly returns and coverage](examples/revenue-size/monthly.csv) · [Review the formation SQL](examples/revenue-size/panel.sql)
+
 ## What problem does this platform solve?
 
 Taiwan market, revenue, financial-statement, and corporate-action data arrive through different formats and disclosure cycles. The platform separates acquisition from transformation and research so that incomplete source runs are stopped early, heterogeneous fields become stable analytical inputs, and research applications consume governed marts rather than scraper output.
@@ -34,12 +44,6 @@ This is an application and data-flow diagram, not a claim that all cloud infrast
 | [Quantitative research](docs/research-platform.md) | Run factor diagnostics, portfolio tests, regressions, and backtests in Streamlit | High-level capability map pending a dedicated repository review |
 | Research publication | Turn validated findings into an interviewable, bilingual research narrative | Public blog link pending |
 
-## Featured research case study
-
-> **Coming next:** a documented Taiwan equity factor study showing the path from source availability and point-in-time features to portfolio construction, statistical inference, and interpretable research output.
-
-The case study will be added only after its data lineage, assumptions, and results are ready for public review.
-
 ## Component map
 
 | Component | Visibility | Status |
@@ -63,7 +67,7 @@ The case study will be added only after its data lineage, assumptions, and resul
 
 ## Current scope and limitations
 
-This repository intentionally contains no production scrapers, cloud endpoints, credentials, deployment defaults, operational notebooks, or datasets. It includes one [fully local ingestion-pattern demo](examples/ingestion_demo.py), but that example is educational and is not production code.
+This repository intentionally contains no production scrapers, cloud endpoints, credentials, deployment defaults, operational notebooks, or security-level datasets. It includes one [fully local ingestion-pattern demo](examples/ingestion_demo.py), but that example is educational and is not production code.
 
 The private ingestion implementation has known engineering debt, including inconsistent atomicity across period-replacement workflows, mutable raw snapshots, limited automated test coverage, and deployment configuration that is not represented as Infrastructure as Code. See [the ingestion boundary](docs/ingestion.md) and [architecture notes](docs/architecture.md) for the factual scope.
 
